@@ -39,7 +39,7 @@ Sources, access links, and processing notes are in [data/README.md](data/README.
 
 ## Key Findings
 
-We clustered 365 행정동 into four groups with K-means (k = 4) on the four PCA components, then used a random forest and SHAP to explain what separates them.
+We clustered 365 행정동 into four groups with K-means (k = 4) on the four PCA components, then used a random forest and SHAP to explain what separates them. Full details are in [Session3.md](Session3.md).
 
 | Cluster | 행정동 | Main traits |
 |---|---|---|
@@ -50,5 +50,10 @@ We clustered 365 행정동 into four groups with K-means (k = 4) on the four PCA
 
 ![Clusters of Seoul 행정동](figures/p4_map_clusters_overview.png)
 
-- **Seoul does not split into "bulk" and "cut" areas.** Bakery and gym activity vary separately, and no cluster is purely one or the other.
-- **The office
+1. **Seoul does not bulk or cut. What matters is *who* and *when*, not *how much*.** Bakery and gym activity are not two ends of one scale: they load on different PCA components, and none of the four clusters is a pure "bakery area" or a pure "gym area." A random forest predicts the clusters from the 8 original variables with 0.945 accuracy on the test set (about 0.90 in cross-validation), and SHAP shows that the most important variables are the share of bakery customers in their 20s and 30s and the morning and evening gym shares. The amount spent on bakeries and gyms matters less. The top SHAP variables agree with the Task 2 profiles for all four clusters.
+
+2. **The office center is its own type of neighborhood.** Cluster 3 (Morning Gym & Young Bakery, 74 행정동) is almost entirely in the central business band along the Han River (Mapo, Yeongdeungpo, Yongsan, Jung, northern Gangnam and Seocho). Its worker share is about 40%, compared with 13% to 18% in the other clusters, and its gyms are used much more in the morning. It looks like a commuter pattern: people work out before work and buy bread near the office.
+
+3. **The cluster mix of a 자치구 lines up with its obesity rate.** Across the 25 자치구, a higher share of Cluster 3 행정동 goes with lower obesity (r = -0.72, p < 0.001), and a higher share of Cluster 1 (Low Bakery and Gym Concentration) goes with higher obesity (r = 0.53, p = 0.006). Cluster 1 is mostly on the outer edge of the city, and it makes up 62% to 73% of Gangbuk, Jungnang, and Geumcheon, three of the six most obese 자치구. This is an association across 25 districts, not a causal effect.
+
+> **In conclusion, Seoul doesn't bulk or cut. It splits by schedule.** Downtown hits the gym before work and buys its bread from a young crowd, the residential neighborhoods save the gym for after work, and the outer ring mostly skips both. The 자치구 with more of the morning crowd are also less obese, but that is a correlation across 25 districts, so don't blame the croissants just yet.
